@@ -116,7 +116,7 @@ def visualize_results(df, forecast=None):
         axes[1].set_xlabel('Month', fontsize=12)
         axes[1].set_ylabel('Sales', fontsize=12)
         axes[1].legend()
-            plt.tight_layout()
+        plt.tight_layout()
     plt.savefig('excel_equivalent_analysis.png', dpi=300)
     plt.close()
 
