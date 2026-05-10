@@ -90,35 +90,36 @@ def exponential_smoothing_forecast(df, alpha=0.2, periods=12):
     return forecast, fitted_model
 
 
-def visualize_results(df, forecast=None):
+def visualize_results(df, forecast=None, plot: bool = False):
     """Create visualizations similar to Excel charts."""
-    fig, axes = plt.subplots(2, 1, figsize=(12, 10))
+    if plot:
+        fig, axes = plt.subplots(2, 1, figsize=(12, 10))
     
     # Original data with moving average
-    axes[0].plot(df['Month'], df['Sales'], 'o-', label='Sales', linewidth=2)
-    if 'Moving_Average' in df.columns:
-        axes[0].plot(df['Month'], df['Moving_Average'], '--', 
-                    label='3-Month Moving Average', linewidth=2)
-    axes[0].set_title('Sales Time Series with Moving Average', fontsize=14)
-    axes[0].set_xlabel('Month', fontsize=12)
-    axes[0].set_ylabel('Sales', fontsize=12)
-    axes[0].legend()
+        axes[0].plot(df['Month'], df['Sales'], 'o-', label='Sales', linewidth=2)
+        if 'Moving_Average' in df.columns:
+            axes[0].plot(df['Month'], df['Moving_Average'], '--', 
+                        label='3-Month Moving Average', linewidth=2)
+        axes[0].set_title('Sales Time Series with Moving Average', fontsize=14)
+        axes[0].set_xlabel('Month', fontsize=12)
+        axes[0].set_ylabel('Sales', fontsize=12)
+        axes[0].legend()
         # Forecast if provided
-    if forecast is not None:
-        forecast_dates = pd.date_range(
-            start=df['Month'].max() + timedelta(days=30),
-            periods=len(forecast),
-            freq='MS'
-        )
-        axes[1].plot(df['Month'], df['Sales'], 'o-', label='Historical', linewidth=2)
-        axes[1].plot(forecast_dates, forecast, 's-', label='Forecast', linewidth=2)
-        axes[1].set_title('Sales Forecast (Exponential Smoothing)', fontsize=14)
-        axes[1].set_xlabel('Month', fontsize=12)
-        axes[1].set_ylabel('Sales', fontsize=12)
-        axes[1].legend()
-        plt.tight_layout()
-    plt.savefig('excel_equivalent_analysis.png', dpi=300)
-    plt.close()
+        if forecast is not None:
+            forecast_dates = pd.date_range(
+                start=df['Month'].max() + timedelta(days=30),
+                periods=len(forecast),
+                freq='MS'
+            )
+            axes[1].plot(df['Month'], df['Sales'], 'o-', label='Historical', linewidth=2)
+            axes[1].plot(forecast_dates, forecast, 's-', label='Forecast', linewidth=2)
+            axes[1].set_title('Sales Forecast (Exponential Smoothing)', fontsize=14)
+            axes[1].set_xlabel('Month', fontsize=12)
+            axes[1].set_ylabel('Sales', fontsize=12)
+            axes[1].legend()
+            plt.tight_layout()
+        plt.savefig('excel_equivalent_analysis.png', dpi=300)
+        plt.close()
 
 
 def main():
