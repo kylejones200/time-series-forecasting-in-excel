@@ -124,9 +124,7 @@ def visualize_results(df, forecast=None, plot: bool = False):
 
 def main():
     """Run complete example."""
-    logger.info("=" * 60)
     logger.info("Time Series Analysis: Excel Equivalent in Python")
-    logger.info("=" * 60)
     
     # Generate data
     logger.info("\n1. Generating sample data...")
@@ -161,9 +159,7 @@ def main():
     visualize_results(df, forecast)
     logger.info("   Saved visualization to 'excel_equivalent_analysis.png'")
     
-    logger.info("\n" + "=" * 60)
-    logger.info("Analysis completed!")
-    logger.info("=" * 60)
+    logger.info("=== Analysis completed! ===")
     logger.info("\nNote: This Python implementation demonstrates the same concepts")
     logger.info("you can perform in Excel, but with programmatic control and")
     logger.info("advanced capabilities for larger datasets.")
