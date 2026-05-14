@@ -1,7 +1,7 @@
 # Time Series Forecasting in Excel
 
-**Published:** draft
-**Medium:** [https://medium.com/@kyle-t-jones/time-series-forecasting-in-excel-7aeb05105289](https://medium.com/@kyle-t-jones/time-series-forecasting-in-excel-7aeb05105289)
+Published: draft
+Medium: [https://medium.com/@kyle-t-jones/time-series-forecasting-in-excel-7aeb05105289](https://medium.com/@kyle-t-jones/time-series-forecasting-in-excel-7aeb05105289)
 
 ## About
 
