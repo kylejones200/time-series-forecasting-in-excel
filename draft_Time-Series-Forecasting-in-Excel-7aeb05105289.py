@@ -2,7 +2,7 @@
 
 
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 import logging
 import matplotlib.pyplot as plt
@@ -143,14 +143,14 @@ def main():
     y_values = df['Sales'].values
     future_months = np.arange(len(df), len(df) + 6)
     trend_predictions = excel_trend_function(y_values, x_values, future_months)
-    logger.info(f"   Trend forecast for next 6 months:")
+    logger.info("   Trend forecast for next 6 months:")
     for i, pred in enumerate(trend_predictions, 1):
         logger.info(f"     Month {i}: ${pred:.2f}")
     
     # Exponential smoothing forecast
     logger.info("\n4. Creating exponential smoothing forecast...")
     forecast, model = exponential_smoothing_forecast(df, alpha=0.2, periods=12)
-    logger.info(f"   Forecast for next 12 months:")
+    logger.info("   Forecast for next 12 months:")
     for i, val in enumerate(forecast[:6], 1):
         logger.info(f"     Month {i}: ${val:.2f}")
     
