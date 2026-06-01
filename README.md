@@ -9,14 +9,7 @@ Microsoft Excel is the world's most popular tool for data analysis. Everyone sta
 
 This chapter explores how to perform key time series tasks in Excel, including data preparation, visualization, moving averages, seasonal decomposition, and forecasting using Excel's built-in features.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
